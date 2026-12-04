@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Obsidian Architectural canvas — 90% neutral monochrome dark, zero blue/cyan tint */
+  .blueprint-surface {
+    position: relative;
+    color-scheme: dark;
+    background-color: #07090d;
+    @apply text-[#F5F7FA] antialiased selection:bg-[#FF4D1C]/25 selection:text-[#F5F7FA];
+  }
+
+  /* Lightweight GPU-friendly architectural film grain overlay (prevents dark banding) */
+  .blueprint-surface::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .glass-card {
+    @apply rounded-md border border-white/[0.08] bg-[#0D1017];
+  }
+
+  .glass-card-hover {
+    @apply rounded-md border border-white/[0.08] bg-[#0D1017] transition-all duration-200 hover:border-white/[0.18] hover:bg-[#10141D];
+  }
+
+  .blueprint-badge {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#949BA6];
+  }
+
+  /* Pure architectural white primary CTA — crisp directional arrow micro-interaction */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-[#F5F7FA] px-5 py-2.5 text-sm font-medium text-[#07090D] transition-all duration-200 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary svg {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  .btn-primary:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Crisp hairline secondary CTA */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-transparent px-5 py-2.5 text-sm font-medium text-[#F5F7FA] transition-all duration-200 hover:border-white/35 hover:bg-white/[0.03] focus:outline-none focus:ring-2 focus:ring-white/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary svg {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  .btn-secondary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .input-blueprint {
+    @apply w-full rounded-md border border-white/[0.12] bg-[#07090D] px-3.5 py-2.5 text-sm text-[#F5F7FA] placeholder:text-[#636B78] transition-colors focus:border-[#FF4D1C] focus:outline-none focus:ring-1 focus:ring-[#FF4D1C]/35 disabled:opacity-50;
+  }
+}
+
+/* Editorial clip-path mask reveal animation */
+@keyframes editorialMaskUp {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.editorial-mask-reveal {
+  animation: editorialMaskUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-mask-reveal {
+    animation: none;
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+  }
+  .btn-primary:hover svg,
+  .btn-secondary:hover svg {
+    transform: none;
+  }
+}
+
+.prose-blueprint {
+  @apply prose prose-invert max-w-none prose-headings:font-display prose-headings:tracking-[-0.025em] prose-headings:text-[#F5F7FA] prose-p:text-[#949BA6] prose-a:text-[#FF4D1C] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#F5F7FA] prose-li:text-[#949BA6] prose-blockquote:border-l-[#FF4D1C] prose-blockquote:text-[#949BA6] prose-img:rounded-md prose-img:border prose-img:border-white/[0.08];
+}
